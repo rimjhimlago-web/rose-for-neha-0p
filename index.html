@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Neha 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Playfair Display', serif;
+  background:linear-gradient(135deg,#ff4d6d,#ff758f);
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:7vh 6vw;
+}
+.show{display:block;}
+
+h1{font-size:7vw;margin-bottom:4vh;}
+h2{font-size:6vw;margin-bottom:3vh;}
+p{font-size:4.8vw;line-height:1.7;}
+
+button{
+  padding:14px 36px;
+  font-size:5vw;
+  border:none;
+  border-radius:50px;
+  margin:10px;
+  cursor:pointer;
+}
+
+#yes{background:#00e676;}
+#no{
+  background:#ff1744;
+  position:absolute;
+}
+
+.next{
+  background:white;
+  color:#ff4d6d;
+  font-weight:bold;
+  margin-top:4vh;
+}
+
+.rose{
+  position:fixed;
+  top:-40px;
+  font-size:6vw;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+.from{
+  margin-top:4vh;
+  font-size:4vw;
+  opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 0 -->
+<div id="p0" class="page show">
+  <h1>Neha 🌹</h1>
+  <p>Will you accept this rose?</p>
+  <button id="yes" onclick="start()">YES</button>
+  <button id="no" onmouseover="run()">NO</button>
+</div>
+
+<script>
+function run(){
+  no.style.left=Math.random()*80+"vw";
+  no.style.top=Math.random()*70+"vh";
+}
+</script>
+
+<script>
+const lines=[
+`You walked in quietly.
+No noise.
+No effort.
+Yet everything felt different.
+That is your charm.`,
+
+`Some people speak loudly.
+Some stay calm.
+You belong to the calm kind.
+And that feels rare.`,
+
+`Your presence feels mature.
+Your thoughts feel honest.
+You feel peaceful.
+You feel real.`,
+
+`I don’t admire perfection.
+I admire sincerity.
+And you carry that naturally.`,
+
+`You feel like stability.
+Like something steady.
+Something worth holding onto.`
+];
+
+function start(){
+  p0.classList.remove("show");
+
+  for(let i=1;i<=20;i++){
+    let d=document.createElement("div");
+    d.className="page";
+    d.id="p"+i;
+    d.innerHTML=`
+      <h2>For you, Neha 🌹</h2>
+      <p>${lines[i%lines.length].replaceAll("\n","<br>")}</p>
+      ${i<20?'<button class="next" onclick="next('+i+')">Next ➜</button>':'<div class="from">— from Daksh</div>'}
+    `;
+    document.body.appendChild(d);
+  }
+  p1.classList.add("show");
+  rain();
+}
+
+function next(i){
+  document.getElementById("p"+i).classList.remove("show");
+  document.getElementById("p"+(i+1)).classList.add("show");
+}
+
+function rain(){
+  setInterval(()=>{
+    let r=document.createElement("div");
+    r.className="rose";
+    r.innerHTML="🌹";
+    r.style.left=Math.random()*100+"vw";
+    r.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(r);
+    setTimeout(()=>r.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
